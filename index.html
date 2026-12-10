@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zählerbuch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Zählerbuch</title>
+<style>
+:root{--bg:#f2f4f5;--card:#fff;--text:#1b1f23;--muted:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#e3f2ef;--btntext:#fff;--warn:#92400e;--warnbg:#fef3c7;--bad:#b91c1c;--prev:#cbd5e1;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--muted:#9ca3af;--line:#2c2c2e;--acc:#2dd4bf;--acc2:#0f2f2c;--btntext:#04201d;--warn:#fbbf24;--warnbg:#3a2a05;--bad:#f87171;--prev:#475569;--ok:#4ade80}}
+*{-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 8px) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:6px}
+h1{font-size:24px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:0 max(16px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:700px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--muted);font-size:12px;padding:6px 0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit}
+nav button .ic{font-size:21px;line-height:1}
+nav button.on{color:var(--acc);font-weight:600}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:10px 0}
+.meter{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.em{font-size:28px;width:40px;text-align:center;flex:none}
+.info{flex:1;min-width:0}
+.name{font-weight:600}
+.muted{color:var(--muted);font-size:14px}
+.small{font-size:13px}
+.badge{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:1px 8px;font-size:13px;font-weight:600;margin-left:4px}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:var(--btntext);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn.sec{background:var(--acc2);color:var(--acc)}
+.btn.bad{background:transparent;color:var(--bad)}
+.btn.full{width:100%;margin-top:8px}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;-webkit-appearance:none;appearance:none}
+input[type=date]{display:block}
+textarea{min-height:110px;font-size:16px}
+.chk{display:flex;align-items:center;gap:10px;color:var(--text);font-size:16px;min-height:44px;margin:8px 0 0}
+.chk input{width:24px;height:24px;min-height:24px;margin:0;-webkit-appearance:checkbox;appearance:auto;flex:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.sum td{font-weight:700;border-bottom:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:8px 10px}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.stat b{display:block;font-size:17px}
+.list .item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px;cursor:pointer}
+.list .item:last-child{border-bottom:0}
+.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--bg);flex:none}
+.right{text-align:right;white-space:nowrap}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.hidden{display:none!important}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-sizing:border-box}
+.sheet h2{margin:0 0 4px;font-size:20px}
+.sheethead{display:flex;align-items:center;gap:8px}
+.sheethead h2{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none;max-width:85%;text-align:center;font-size:15px}
+#toast.show{opacity:1}
+.seg{display:flex;background:var(--card);border-radius:10px;padding:3px;gap:3px;margin:10px 0}
+.seg button{flex:1;border:0;background:none;border-radius:8px;min-height:40px;font-size:14px;color:var(--text);font-family:inherit;padding:0 4px}
+.seg button.on{background:var(--acc);color:var(--btntext);font-weight:600}
+.iconbtn{background:none;border:0;color:var(--acc);font-size:17px;min-height:44px;min-width:44px;padding:0 6px;font-family:inherit;cursor:pointer}
+.yearnav{display:flex;align-items:center;justify-content:space-between}
+.yearnav b{font-size:17px}
+svg text{fill:var(--muted);font-size:10px;font-family:-apple-system,system-ui,sans-serif}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.big{font-size:24px;font-weight:700}
+h3{font-size:17px;margin:2px 0 8px}
+img.photo{max-width:100%;border-radius:12px;margin-top:8px;display:block}
+.warntext{color:var(--warn);font-size:14px}
+.pos{color:var(--ok)}
+.empty{text-align:center;padding:24px 8px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0}
+#bbar{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));background:var(--card);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.18);border-radius:14px;padding:8px 6px 8px 14px;display:flex;align-items:center;gap:8px;z-index:15;max-width:560px;margin:0 auto}
+#bbar span{flex:1;font-size:15px}
+.hhbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;background:var(--card);border:2px solid transparent;border-radius:16px;padding:20px 18px;margin:12px 0;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;min-height:96px}
+.hhbtn:active{border-color:var(--acc)}
+.hhname{font-size:24px;font-weight:700}
+.hhchip{display:inline-flex;align-items:center;gap:4px;background:var(--acc2);color:var(--acc);border:0;border-radius:20px;padding:0 14px;min-height:36px;font-size:15px;font-weight:600;font-family:inherit;margin:2px 0 6px;cursor:pointer}
+.hhchip span{font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <button class="iconbtn hidden" id="backBtn" data-act="back" aria-label="Zurück">‹ Zurück</button>
+  <h1 id="title">Zählerbuch</h1>
+  <button class="iconbtn hidden" id="headAction"></button>
+</header>
+<main id="view"></main>
+<nav id="tabs">
+  <button data-act="tab" data-id="zaehler"><span class="ic">📟</span>Zähler</button>
+  <button data-act="tab" data-id="pellets"><span class="ic">🪵</span>Pellets</button>
+  <button data-act="tab" data-id="auswertung"><span class="ic">📊</span>Auswertung</button>
+  <button data-act="tab" data-id="mehr"><span class="ic">⚙️</span>Mehr</button>
+</nav>
+<div id="modal" class="overlay hidden"><div class="sheet" id="sheet"></div></div>
+<div id="bbar" class="hidden"><span>✓ Gespeichert. Gleich sichern?</span><button class="btn" data-act="quickBackup">💾 Backup</button><button class="iconbtn" data-act="hideBar" aria-label="Schließen">✕</button></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const APP='zaehler', VERSION='1.3', VDATE='10.12.2026', SCHEMA=4;
+const LS_KEY='zaehler_daten', DB_NAME='zaehler_db';
+const TYPES={
+  strom:{label:'Strom',em:'⚡',unit:'kWh'},
+  gas:{label:'Gas',em:'🔥',unit:'m³'},
+  wasser:{label:'Wasser',em:'💧',unit:'m³'},
+  warmwasser:{label:'Warmwasser',em:'🚿',unit:'m³'},
+  waerme:{label:'Wärme',em:'♨️',unit:'kWh'},
+  pv:{label:'PV',em:'☀️',unit:'kWh'},
+  oel:{label:'Heizöl',em:'🛢️',unit:'l'},
+  sonst:{label:'Sonstiges',em:'📟',unit:''}
+};
+let state=defaultState(), db=null, pendingPhoto, photoCache={}, tempPrices=[];
+const now=new Date();
+const ui={hh:null,tab:'zaehler',meterId:null,year:now.getFullYear(),pYear:now.getFullYear(),range:'year',from:null,to:null};
+
+/* ---------- Hilfsfunktionen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fin=Number.isFinite;
+function pad(n){return String(n).padStart(2,'0');}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function dayNum(s){const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5);}
+function dayOf(y,m,d){return Math.round(Date.UTC(y,m,d)/864e5);}
+function fDate(s){if(!s)return '';const [y,m,d]=s.split('-');return d+'.'+m+'.'+y;}
+function fNum(n,dec=2){if(n==null||!fin(n))return '–';return n.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:dec});}
+function fEur(n){if(n==null||!fin(n))return '–';return n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});}
+function pNum(s){if(s==null)return NaN;s=String(s).trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s);}
+function inNum(n){return (n==null||!fin(n))?'':String(n).replace('.',',');}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function typeOf(m){return TYPES[m.type]||TYPES.sonst;}
+function dateFromDay(n){const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function daysSince(dateStr){return dayNum(todayStr())-dayNum(dateStr);}
+
+/* ---------- Speicher ---------- */
+function defaultState(){return{app:APP,schemaVersion:SCHEMA,updatedAt:0,households:[{id:'h1',name:'Sickels'},{id:'h2',name:'Engelhelms'}],meters:[],readings:[],pellets:{hh:'h2',threshold:1000,deliveries:[],readings:[]},settings:{lastExport:null,pelletMethod:'fifo'}};}
+function migrate(d){
+  if(!d||typeof d!=='object'||d.app!==APP)throw new Error('Kein Zählerbuch-Datensatz');
+  const def=defaultState(),v=d.schemaVersion||1;
+  d.meters=Array.isArray(d.meters)?d.meters:[];
+  d.readings=Array.isArray(d.readings)?d.readings:[];
+  d.pellets=d.pellets&&typeof d.pellets==='object'?d.pellets:{};
+  d.pellets.deliveries=Array.isArray(d.pellets.deliveries)?d.pellets.deliveries:[];
+  d.pellets.readings=Array.isArray(d.pellets.readings)?d.pellets.readings:[];
+  d.settings=Object.assign(def.settings,d.settings||{});
+  d.households=Array.isArray(d.households)&&d.households.length?d.households:def.households;
+  d.meters.forEach(m=>{if(m.interval==null)m.interval=30;if(!m.type)m.type='sonst';if(m.unit==null)m.unit=typeOf(m).unit;if(!m.hh)m.hh=d.households[0].id;});
+  d.updatedAt=d.updatedAt||0;
+  // v1 -> v2: Pellets von Tonnen auf kg
+  if(v<2){[...d.pellets.deliveries,...(d.pellets.usages||[])].forEach(o=>{if(o.kg==null&&fin(o.tons))o.kg=Math.round(o.tons*1e6)/1000;delete o.tons;});}
+  // v2 -> v3: Haushalte, Pelletverbrauch über Kesselzähler
+  if(v<3){
+    const us=(d.pellets.usages||[]).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+    if(us.length){
+      const firstD=d.pellets.deliveries.map(o=>o.date).sort()[0];
+      const start=firstD&&firstD<us[0].date?firstD:dateFromDay(dayNum(us[0].date)-1);
+      let c=0;d.pellets.readings.push({id:uid(),date:start,value:0,note:'aus alter Version',created:1});
+      us.forEach((u,i)=>{c+=u.kg||0;d.pellets.readings.push({id:uid(),date:u.date,value:c,note:u.note||'',created:2+i});});
+    }
+    delete d.pellets.usages;
+    if(!d.pellets.hh)d.pellets.hh=(d.households[1]||d.households[0]).id;
+  }
+  // v3 -> v4: Preise mit „gültig ab“
+  d.meters.forEach(m=>{
+    if(!Array.isArray(m.prices)){m.prices=[];if(fin(m.price)||fin(m.base))m.prices.push({from:'2000-01-01',price:fin(m.price)?m.price:null,base:fin(m.base)?m.base:null});}
+    delete m.price;delete m.base;
+  });
+  if(!fin(d.pellets.threshold))d.pellets.threshold=1000;
+  if(!d.pellets.hh)d.pellets.hh=(d.households[1]||d.households[0]).id;
+  // Spätere Schema-Versionen: hier schrittweise ergänzen (if(v<4){...})
+  d.schemaVersion=SCHEMA;
+  return d;
+}
+function idbOpen(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('kein IndexedDB'));const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos');};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function idbReq(store,mode,fn){return new Promise((res,rej)=>{if(!db)return rej(new Error('keine Datenbank'));const tx=db.transaction(store,mode);const r=fn(tx.objectStore(store));tx.oncomplete=()=>res(r?r.result:undefined);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);});}
+const idbGet=(s,k)=>idbReq(s,'readonly',st=>st.get(k));
+const idbPut=(s,k,v)=>idbReq(s,'readwrite',st=>st.put(v,k));
+const idbDel=(s,k)=>idbReq(s,'readwrite',st=>st.delete(k));
+const idbClear=s=>idbReq(s,'readwrite',st=>st.clear());
+async function idbAllPhotos(){const keys=await idbReq('photos','readonly',st=>st.getAllKeys());const o={};for(const k of keys||[]){o[k]=await idbGet('photos',k);}return o;}
+
+async function load(){
+  let ls=null,lsBroken=false,ib=null;
+  try{const raw=localStorage.getItem(LS_KEY);if(raw)ls=migrate(JSON.parse(raw));}catch(e){lsBroken=true;}
+  try{db=await idbOpen();const raw=await idbGet('kv','state');if(raw)ib=migrate(JSON.parse(raw));}catch(e){}
+  if(ls&&ib)state=ib.updatedAt>ls.updatedAt?ib:ls;
+  else if(ls)state=ls;
+  else if(ib){state=ib;try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}setTimeout(()=>toast('Daten aus dem Zweitspeicher wiederhergestellt'),500);}
+  else{state=defaultState();if(lsBroken)setTimeout(()=>toast('Gespeicherte Daten waren beschädigt'),500);}
+}
+function save(){
+  state.updatedAt=Date.now();
+  const raw=JSON.stringify(state);
+  try{localStorage.setItem(LS_KEY,raw);}catch(e){toast('Hauptspeicher voll oder gesperrt');}
+  if(db)idbPut('kv','state',raw).catch(()=>{});
+}
+
+/* ---------- Berechnung Zähler ---------- */
+function meterReadings(id){return state.readings.filter(r=>r.meterId===id).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0));}
+// Ein Stand gilt am Ende des Ablesetags (Ablesung am 31.12. = Jahresende)
+function seriesFrom(rs){
+  const pts=[];let cum=0,prev=null;
+  for(const r of rs){
+    if(prev!==null){
+      if(r.swap){const oe=fin(r.oldEnd)?r.oldEnd:prev;cum+=oe-prev;}
+      else cum+=r.value-prev;
+    }
+    prev=r.value;
+    const d=dayNum(r.date)+1;
+    if(pts.length&&pts[pts.length-1].day===d)pts[pts.length-1].cum=cum;else pts.push({day:d,cum});
+  }
+  return pts;
+}
+function series(id){return seriesFrom(meterReadings(id));}
+function cumAt(pts,day){
+  if(day<=pts[0].day)return pts[0].cum;
+  const L=pts[pts.length-1];if(day>=L.day)return L.cum;
+  for(let i=1;i<pts.length;i++){if(day<=pts[i].day){const a=pts[i-1],b=pts[i];return a.cum+(b.cum-a.cum)*(day-a.day)/(b.day-a.day);}}
+  return L.cum;
+}
+function consumption(pts,from,to){
+  if(pts.length<2)return null;
+  const a=Math.max(from,pts[0].day),b=Math.min(to,pts[pts.length-1].day);
+  if(b<=a)return null;
+  return{value:cumAt(pts,b)-cumAt(pts,a),partial:(a-from>2||to-b>2),days:b-a,a,b};
+}
+function ratePerDay(pts,win=365){
+  if(pts.length<2)return null;
+  const L=pts[pts.length-1],start=Math.max(pts[0].day,L.day-win),days=L.day-start;
+  if(days<=0)return null;
+  return (L.cum-cumAt(pts,start))/days;
+}
+// Preise mit „gültig ab“; der älteste Preis gilt auch für die Zeit davor
+function prices(m){return (m.prices||[]).slice().sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0);}
+function priceAt(m,day){const ps=prices(m);if(!ps.length)return null;let cur=ps[0];for(const p of ps)if(dayNum(p.from)<=day)cur=p;return cur;}
+function costPeriod(m,pts,c){
+  const ps=prices(m);if(!ps.length||!c)return null;
+  const cuts=[c.a,...ps.map(p=>dayNum(p.from)).filter(d=>d>c.a&&d<c.b),c.b];
+  let sum=0;
+  for(let i=0;i<cuts.length-1;i++){
+    const s=cuts[i],e=cuts[i+1],p=priceAt(m,s),amt=cumAt(pts,e)-cumAt(pts,s);
+    if(fin(p.price))sum+=amt*p.price;
+    if(fin(p.base))sum+=p.base*(e-s)/365;
+  }
+  return sum;
+}
+function costCurrent(m,amount,days){const p=priceAt(m,dayNum(todayStr()));if(!p)return null;return (fin(p.price)?amount*p.price:0)+(fin(p.base)?p.base*days/365:0);}
+function fPrice(p,unit){const a=[];if(fin(p.price))a.push(fNum(p.price,4)+' €/'+unit);if(fin(p.base))a.push('Grundpreis '+fNum(p.base,2)+' €/Jahr');return a.join(' · ');}
+function lastReading(id){const rs=meterReadings(id);return rs[rs.length-1]||null;}
+function isDue(m){if(!m.interval)return false;const l=lastReading(m.id);if(!l)return true;return daysSince(l.date)>=m.interval;}
+function monthly(pts,y){const out=[];for(let m=0;m<12;m++){const c=consumption(pts,dayOf(y,m,1),dayOf(y,m+1,1));out.push(c?Math.max(0,c.value):null);}return out;}
+
+/* ---------- Berechnung Pellets ---------- */
+function pReadings(){return state.pellets.readings.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0));}
+// Verbrauch zwischen zwei Kesselzählerständen, gebucht am Tag der späteren Ablesung
+function pConsEvents(){
+  const out=[];let prev=null;
+  for(const r of pReadings()){
+    if(prev!==null){const kg=r.swap?((fin(r.oldEnd)?r.oldEnd:prev)-prev):r.value-prev;out.push({id:r.id,date:r.date,kg,created:r.created||0});}
+    prev=r.value;
+  }
+  return out;
+}
+function pelletSim(until){
+  const method=state.settings.pelletMethod,ev=[];
+  state.pellets.deliveries.forEach(o=>{if(!until||o.date<=until)ev.push({t:'d',date:o.date,o,created:o.created||0});});
+  pConsEvents().forEach(c=>{if(!until||c.date<=until)ev.push({t:'c',date:c.date,o:c,created:c.created});});
+  // gleicher Tag: erst Verbrauch, dann Lieferung
+  ev.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.t===b.t?a.created-b.created:(a.t==='c'?-1:1)));
+  const lots=[];let stock=0,sT=0,sV=0,lastP=null,short=false;const uc={};
+  const lotsTotal=()=>lots.reduce((a,l)=>a+l.t,0);
+  for(const e of ev){
+    const o=e.o;
+    if(e.t==='d'){
+      const p=o.kg>0?o.price/o.kg:0;
+      if(fin(o.restBefore)){ // gemessener Restbestand korrigiert die Rechnung
+        const rest=Math.max(0,o.restBefore);stock=rest;
+        if(method==='fifo'){let diff=lotsTotal()-rest;while(diff>1e-9&&lots.length){const l=lots[0],take=Math.min(diff,l.t);l.t-=take;diff-=take;if(l.t<=1e-9)lots.shift();}if(diff<-1e-9)lots.unshift({t:-diff,p:lastP??p});}
+        else{const avg=sT>1e-9?sV/sT:(lastP??p);sT=rest;sV=rest*avg;}
+      }
+      lastP=p;stock+=o.kg;
+      if(method==='fifo')lots.push({t:o.kg,p});else{sT+=o.kg;sV+=o.price;}
+    }else{
+      let need=Math.max(0,o.kg),cost=0;
+      if(method==='fifo'){
+        while(need>1e-9&&lots.length){const l=lots[0],take=Math.min(need,l.t);cost+=take*l.p;l.t-=take;need-=take;if(l.t<=1e-9)lots.shift();}
+      }else if(sT>1e-9){
+        const take=Math.min(need,sT),avg=sV/sT;cost+=take*avg;sT-=take;sV-=take*avg;need-=take;if(sT<1e-9){sT=0;sV=0;}
+      }
+      const s=need>1e-9;if(s){cost+=need*(lastP||0);short=true;}
+      uc[o.id]={kg:o.kg,cost,short:s};stock-=o.kg;
+    }
+  }
+  const value=method==='fifo'?lots.reduce((a,l)=>a+l.t*l.p,0):sV;
+  return{uc,stock,value,short};
+}
+function pelletStatus(){
+  const rs=pReadings(),ds=state.pellets.deliveries;
+  if(!rs.length&&!ds.length)return null;
+  const sim=pelletSim(null),pts=seriesFrom(rs);
+  let rate=null,basis='';
+  if(pts.length>=2){
+    const L=pts[pts.length-1],span60=L.day-Math.max(pts[0].day,L.day-60);
+    if(span60>=14){rate=ratePerDay(pts,60);basis='Ø letzte 60 Tage';}
+    else{rate=ratePerDay(pts,365);basis='Ø bisher';}
+  }
+  const dates=[...rs.map(r=>r.date),...ds.map(d=>d.date)].sort(),base=dates[dates.length-1];
+  const thr=state.pellets.threshold,today=dayNum(todayStr());
+  const res={stock:sim.stock,value:sim.value,rate,basis,base,thr};
+  res.today=(rate!=null&&rate>0)?sim.stock-rate*Math.max(0,today-dayNum(base)):sim.stock;
+  if(rate!=null&&rate>0){res.orderDay=dayNum(base)+Math.max(0,(sim.stock-thr)/rate);res.emptyDay=dayNum(base)+Math.max(0,sim.stock/rate);}
+  res.orderNow=res.today<=thr;
+  return res;
+}
+/* ---------- Oberfläche ---------- */
+function curHH(){return state.households.find(h=>h.id===ui.hh);}
+function hasPellets(){return !!ui.hh&&ui.hh===state.pellets.hh;}
+function hhMeters(hh){return state.meters.filter(m=>m.hh===hh).sort((a,b)=>(a.order??0)-(b.order??0)||a.name.localeCompare(b.name,'de'));}
+function hhChip(){return `<button class="hhchip" data-act="switchHH">🏠 ${esc(curHH().name)} <span>· wechseln</span></button>`;}
+function render(){
+  const tabs=$('#tabs'),back=$('#backBtn'),ha=$('#headAction');
+  ha.classList.add('hidden');back.classList.add('hidden');
+  if(!curHH()){ui.hh=null;tabs.classList.add('hidden');$('#title').textContent='Zählerbuch';$('#view').innerHTML=viewStart();return;}
+  tabs.classList.remove('hidden');
+  if(ui.tab==='pellets'&&!hasPellets())ui.tab='zaehler';
+  $('#tabs [data-id=pellets]').classList.toggle('hidden',!hasPellets());
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===ui.tab));
+  const detail=ui.tab==='zaehler'&&ui.meterId&&state.meters.find(m=>m.id===ui.meterId&&m.hh===ui.hh);
+  if(ui.tab==='zaehler'&&ui.meterId&&!detail)ui.meterId=null;
+  back.classList.toggle('hidden',!detail);
+  let html='';
+  if(ui.tab==='zaehler'){
+    if(detail){$('#title').textContent=detail.name;ha.textContent='Bearbeiten';ha.dataset.act='editMeter';ha.dataset.id=detail.id;ha.classList.remove('hidden');html=viewMeter(detail);}
+    else{$('#title').textContent='Zähler';html=viewMeters();}
+  }else if(ui.tab==='pellets'){$('#title').textContent='Pellets';html=viewPellets();}
+  else if(ui.tab==='auswertung'){$('#title').textContent='Auswertung';html=viewReport();}
+  else{$('#title').textContent='Mehr';html=viewMore();}
+  $('#view').innerHTML=html;
+  loadThumbs();
+}
+function backupDue(){
+  const has=state.meters.length||state.pellets.deliveries.length||state.pellets.readings.length;
+  if(!has)return false;
+  return !state.settings.lastExport||daysSince(state.settings.lastExport)>=7;
+}
+function viewStart(){
+  let h='';
+  if(backupDue())h+=`<div class="banner" data-act="startBackup">💾 ${state.settings.lastExport?'Letztes Backup am '+fDate(state.settings.lastExport)+'.':'Noch kein Backup gemacht.'} Jetzt sichern?</div>`;
+  h+='<p class="hint" style="margin:14px 0 4px">Welcher Haushalt?</p>';
+  for(const hh of state.households){
+    const ms=state.meters.filter(m=>m.hh===hh.id),due=ms.filter(isDue).length;
+    let sub=`${ms.length} Zähler`+(due?` <span class="badge">${due} fällig</span>`:'');
+    if(hh.id===state.pellets.hh){const ps=pelletStatus();if(ps)sub+=`<br>🪵 Pellets: ${ps.orderNow?'<span class="badge">bestellen</span>':'ca. '+fNum(Math.max(0,ps.today),0)+' kg'}`;}
+    h+=`<button class="hhbtn" data-act="pickHH" data-id="${hh.id}"><span class="hhname">🏠 ${esc(hh.name)}</span><span class="muted">${sub}</span></button>`;
+  }
+  return h;
+}
+function viewMeters(){
+  let h=hhChip();
+  if(backupDue())h+=`<div class="banner" data-act="tab" data-id="mehr">💾 ${state.settings.lastExport?'Letztes Backup am '+fDate(state.settings.lastExport)+'.':'Noch kein Backup gemacht.'} Jetzt sichern?</div>`;
+  if(hasPellets()){const ps=pelletStatus();if(ps&&ps.orderNow)h+=`<div class="banner" data-act="tab" data-id="pellets">🪵 Pellets bestellen: noch ca. ${fNum(Math.max(0,ps.today),0)} kg im Lager.</div>`;}
+  const ms=hhMeters(ui.hh);
+  if(!ms.length){
+    return h+`<div class="card empty"><div style="font-size:40px">📟</div><p><b>Noch keine Zähler in diesem Haushalt.</b></p><p class="muted">Lege die Zähler an, z. B. Strom, Gas, Wasser, PV-Einspeisung oder einzelne Wohnungen.</p><button class="btn full" data-act="newMeter">Zähler anlegen</button><button class="btn sec full" data-act="quickMeters">Typische Zähler anlegen (Strom, Gas, Wasser, PV)</button></div>`;
+  }
+  const due=ms.filter(isDue).length;
+  if(due)h+=`<p class="hint">${due} ${due===1?'Zähler ist':'Zähler sind'} zum Ablesen fällig.</p>`;
+  h+='<div class="card list">';
+  for(const m of ms){
+    const l=lastReading(m.id),t=typeOf(m),pts=series(m.id),r=ratePerDay(pts);
+    h+=`<div class="item" data-act="openMeter" data-id="${m.id}"><div class="em">${t.em}</div><div class="info"><div class="name">${esc(m.name)}${isDue(m)?'<span class="badge">fällig</span>':''}</div><div class="muted">${l?fNum(l.value,3)+' '+esc(m.unit)+' · '+fDate(l.date):'noch keine Ablesung'}</div>${r!=null?`<div class="muted small">≈ ${fNum(r*365,0)} ${esc(m.unit)} pro Jahr${m.feed?' eingespeist':''}</div>`:''}</div><button class="iconbtn" data-act="quickRead" data-id="${m.id}" aria-label="Ablesen">＋</button></div>`;
+  }
+  h+='</div><button class="btn sec full" data-act="newMeter">Zähler hinzufügen</button>';
+  return h;
+}
+function viewMeter(m){
+  const pts=series(m.id),rs=meterReadings(m.id),l=rs[rs.length-1],r=ratePerDay(pts),u=esc(m.unit);
+  const y=new Date().getFullYear(),today=dayNum(todayStr())+1;
+  const ytd=consumption(pts,dayOf(y,0,1),today);
+  const costYear=r!=null?costCurrent(m,r*365,365):null;const curP=priceAt(m,dayNum(todayStr()));
+  const kLabel=m.feed?'Vergütung':'Kosten';
+  let h=`<button class="btn full" data-act="newReading" data-id="${m.id}">Zählerstand eintragen</button>`;
+  if(isDue(m))h+=`<p class="warntext">Ablesung fällig (Erinnerung alle ${m.interval} Tage).</p>`;
+  h+=`<div class="card"><div class="stats">
+    <div class="stat"><span>Letzter Stand</span><b>${l?fNum(l.value,3)+' '+u:'–'}</b><span>${l?fDate(l.date):''}</span></div>
+    <div class="stat"><span>Ø pro Tag</span><b>${r!=null?fNum(r,2)+' '+u:'–'}</b><span>letzte 12 Monate</span></div>
+    <div class="stat"><span>${y} bisher</span><b>${ytd?fNum(ytd.value,1)+' '+u:'–'}</b><span>${ytd&&ytd.partial?'nicht ganz abgedeckt':'&nbsp;'}</span></div>
+    <div class="stat"><span>Prognose pro Jahr</span><b>${r!=null?fNum(r*365,0)+' '+u:'–'}</b><span>${costYear!=null?kLabel+' ≈ '+fEur(costYear):(!curP?'Preis fehlt':'')}</span></div>
+  </div>`;
+  if(r!=null&&ytd){const rest=dayOf(y+1,0,1)-Math.min(today,dayOf(y+1,0,1));const fc=ytd.value+r*Math.max(0,rest);h+=`<p class="muted" style="margin:10px 0 0">Hochrechnung bis 31.12.${y}: <b>${fNum(fc,0)} ${u}</b>${curP?' · '+kLabel+' ≈ '+fEur((costPeriod(m,pts,ytd)||0)+costCurrent(m,r*Math.max(0,rest),Math.max(0,rest))):''}</p>`;}
+  if(curP)h+=`<p class="muted small" style="margin:6px 0 0">Aktueller Preis: ${esc(fPrice(curP,m.unit))}${prices(m).length>1?' · '+prices(m).length+' Preise hinterlegt':''}</p>`;
+  h+='</div>';
+  // Diagramm
+  const cur=monthly(pts,ui.year),prev=monthly(pts,ui.year-1);
+  const sum=a=>a.some(v=>v!=null)?a.reduce((s,v)=>s+(v||0),0):null;
+  h+=`<div class="card"><div class="yearnav"><button class="iconbtn" data-act="yearPrev">‹</button><b>Monatsverbrauch ${ui.year}</b><button class="iconbtn" data-act="yearNext">›</button></div>${barChart(cur,prev,m.unit)}
+  <div class="legend"><span><i class="dot" style="background:var(--acc)"></i>${ui.year}: ${fNum(sum(cur),0)} ${u}</span><span><i class="dot" style="background:var(--prev)"></i>${ui.year-1}: ${fNum(sum(prev),0)} ${u}</span></div></div>`;
+  // Liste
+  h+=`<div class="card"><h3>Ablesungen (${rs.length})</h3>`;
+  if(!rs.length)h+='<p class="muted">Noch keine Ablesung. Für Verbrauch und Diagramm braucht es mindestens zwei.</p>';
+  else{
+    const deltas={};let prevV=null;
+    for(const x of rs){deltas[x.id]=prevV===null?null:(x.swap?((fin(x.oldEnd)?x.oldEnd:prevV)-prevV):x.value-prevV);prevV=x.value;}
+    h+='<div class="list">';
+    for(const x of [...rs].reverse()){
+      const d=deltas[x.id];
+      h+=`<div class="item" data-act="editReading" data-id="${x.id}">${x.hasPhoto?`<img class="thumb" data-photo="${x.id}" alt="">`:''}<div class="info"><div class="name">${fNum(x.value,3)} ${u}</div><div class="muted">${fDate(x.date)}${x.swap?' · 🔄 Zählertausch (alt bis '+fNum(x.oldEnd,3)+')':''}${x.note?' · '+esc(x.note):''}</div></div><div class="right muted">${d!=null?(d>=0?'+':'')+fNum(d,2):''}</div></div>`;
+    }
+    h+='</div>';
+  }
+  h+='</div>';
+  if(m.note)h+=`<p class="hint">Notiz: ${esc(m.note)}</p>`;
+  return h;
+}
+function barChart(cur,prev,unit){
+  const vals=[...cur,...prev].filter(v=>v!=null);
+  if(!vals.length)return '<p class="muted">Für dieses Jahr gibt es noch keine Verbrauchswerte. Dafür braucht es mindestens zwei Ablesungen.</p>';
+  const W=340,H=170,padB=18,top=16,max=Math.max(1e-9,...vals),bw=W/12,ML='JFMAMJJASOND',ch=H-padB-top;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monatsverbrauch">`;
+  s+=`<line x1="0" y1="${H-padB}" x2="${W}" y2="${H-padB}" style="stroke:var(--line)"/>`;
+  for(let i=0;i<12;i++){
+    const x=i*bw;
+    if(prev[i]!=null){const h=ch*prev[i]/max;s+=`<rect x="${(x+3).toFixed(1)}" y="${(H-padB-h).toFixed(1)}" width="${(bw*0.4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:var(--prev)"><title>${ML[i]} Vorjahr: ${fNum(prev[i],1)} ${esc(unit)}</title></rect>`;}
+    if(cur[i]!=null){const h=ch*cur[i]/max;s+=`<rect x="${(x+3+bw*0.42).toFixed(1)}" y="${(H-padB-h).toFixed(1)}" width="${(bw*0.42).toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:var(--acc)"><title>${fNum(cur[i],1)} ${esc(unit)}</title></rect>`;}
+    s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle">${ML[i]}</text>`;
+  }
+  s+=`<text x="${W-2}" y="10" text-anchor="end">max. ${fNum(max,1)} ${esc(unit)}</text></svg>`;
+  return s;
+}
+function pelletYears(){const ys=new Set([new Date().getFullYear()]);[...state.pellets.deliveries,...state.pellets.readings].forEach(o=>ys.add(Number(o.date.slice(0,4))));return [...ys].sort((a,b)=>b-a);}
+function viewPellets(){
+  const ps=pelletStatus(),thr=state.pellets.threshold,today=dayNum(todayStr());
+  let h=hhChip();
+  h+=`<div class="row" style="margin-top:4px"><button class="btn" data-act="pRead">Kesselzähler eintragen</button><button class="btn sec" data-act="pDeliv">Lieferung eintragen</button></div>`;
+  h+='<div class="card"><h3>Lager</h3>';
+  if(!ps)h+='<p class="muted">Noch keine Daten. So geht es los:<br>1. Letzte Lieferung eintragen, mit Restbestand vorher und Kesselzählerstand.<br>2. Danach nur noch regelmäßig den Kesselzähler eintragen.</p>';
+  else{
+    h+=`<div class="stats"><div class="stat"><span>Bestand heute (geschätzt)</span><b>${fNum(Math.max(0,ps.today),0)} kg</b><span>am ${fDate(ps.base)}: ${fNum(ps.stock,0)} kg</span></div>
+    <div class="stat"><span>Verbrauch</span><b>${ps.rate!=null?fNum(ps.rate,1)+' kg/Tag':'–'}</b><span>${ps.rate!=null?ps.basis:'2 Zählerstände nötig'}</span></div></div>`;
+    if(ps.orderNow)h+=`<div class="banner" style="cursor:default;margin-bottom:0">🔔 <b>Jetzt Pellets bestellen.</b> Der Bestand liegt unter der Bestellgrenze von ${fNum(thr,0)} kg.</div>`;
+    else if(ps.orderDay!=null){const od=Math.round(ps.orderDay);h+=`<p style="margin:12px 0 0">Bestellen ab ca. <b>${fDate(dateFromDay(od))}</b> (in ${Math.max(0,od-today)} Tagen)</p>`;}
+    else h+='<p class="muted" style="margin:12px 0 0">Für eine Prognose braucht es mindestens zwei Kesselzählerstände.</p>';
+    if(ps.emptyDay!=null)h+=`<p class="muted" style="margin:4px 0 0">Lager leer ca. ${fDate(dateFromDay(Math.round(ps.emptyDay)))}</p>`;
+    if(ps.stock<-1)h+='<p class="warntext">Bestand rechnerisch negativ. Fehlt eine Lieferung oder der Restbestand bei einer Lieferung?</p>';
+  }
+  h+=`<button class="btn sec full" data-act="pThr">Bestellgrenze ${fNum(thr,0)} kg ändern</button><p class="hint">Die Prognose rechnet mit dem Verbrauch der letzten 60 Tage. Im Winter verbraucht der Kessel mehr, die Werte verschieben sich also mit der Jahreszeit.</p></div>`;
+  // Jahresbilanz
+  const Y=ui.pYear,yS=Y+'-01-01',yE=Y+'-12-31';
+  const all=pelletSim(null),end=pelletSim(yE);
+  const ce=pConsEvents().filter(c=>c.date>=yS&&c.date<=yE);
+  const ds=state.pellets.deliveries.filter(o=>o.date>=yS&&o.date<=yE);
+  const uT=ce.reduce((a,c)=>a+c.kg,0),uC=ce.reduce((a,c)=>a+(all.uc[c.id]?.cost||0),0);
+  const dT=ds.reduce((a,o)=>a+o.kg,0),dC=ds.reduce((a,o)=>a+o.price,0);
+  const isCur=Y===new Date().getFullYear()&&todayStr()<yE;
+  h+=`<div class="card"><div class="yearnav"><h3 style="margin:0">Bilanz ${Y}${isCur?' <span class="muted small">(bisher)</span>':''}</h3><select id="p_year" aria-label="Jahr" style="width:auto">${pelletYears().map(y=>`<option value="${y}" ${y===Y?'selected':''}>${y}</option>`).join('')}</select></div>
+  <div class="stats" style="margin-top:8px">
+    <div class="stat"><span>Verbraucht</span><b>${fNum(uT,0)} kg</b></div>
+    <div class="stat"><span>Kosten Verbrauch</span><b>${fEur(uC)}</b></div>
+    <div class="stat"><span>Ø Preis verbraucht</span><b>${uT>0?fEur(uC/uT*1000)+'/t':'–'}</b></div>
+    <div class="stat"><span>Geliefert ${Y}</span><b>${fNum(dT,0)} kg</b><span>${fEur(dC)}</span></div>
+    <div class="stat"><span>Bestand 31.12.</span><b>${fNum(end.stock,0)} kg</b></div>
+    <div class="stat"><span>Wert Bestand</span><b>${fEur(end.value)}</b></div>
+  </div>
+  ${ce.some(c=>all.uc[c.id]?.short)?'<p class="warntext">Mehr verbraucht als geliefert. Die fehlende Menge wurde mit dem letzten Lieferpreis bewertet.</p>':''}
+  <p class="hint">Für eine genaue Jahresbilanz am 31.12. den Kesselzähler ablesen. Bewertung: ${state.settings.pelletMethod==='fifo'?'FIFO, zuerst gelieferte Pellets werden zuerst verbraucht':'Durchschnittspreis des Lagers'} (änderbar unter Mehr).</p></div>`;
+  // Einträge
+  const prevVal={};let pv=null;for(const r of pReadings()){prevVal[r.id]=pv;pv=r.value;}
+  const items=[...ds.map(o=>({t:'d',o})),...state.pellets.readings.filter(r=>r.date>=yS&&r.date<=yE).map(o=>({t:'r',o}))].sort((a,b)=>a.o.date<b.o.date?1:a.o.date>b.o.date?-1:(a.t===b.t?(b.o.created||0)-(a.o.created||0):(a.t==='d'?-1:1)));
+  h+=`<div class="card"><h3>Einträge ${Y}</h3>`;
+  if(!items.length)h+='<p class="muted">Noch keine Einträge in diesem Jahr.</p>';
+  else{h+='<div class="list">';for(const it of items){const o=it.o;
+    if(it.t==='d')h+=`<div class="item" data-act="pEdit" data-id="d:${o.id}"><div class="em">📦</div><div class="info"><div class="name">Lieferung ${fNum(o.kg,0)} kg</div><div class="muted">${fDate(o.date)} · ${fEur(o.kg>0?o.price/o.kg*1000:0)}/t${fin(o.restBefore)?' · Rest vorher '+fNum(o.restBefore,0)+' kg':''}${o.note?' · '+esc(o.note):''}</div></div><div class="right">${fEur(o.price)}</div></div>`;
+    else{const c=all.uc[o.id];h+=`<div class="item" data-act="pEdit" data-id="r:${o.id}"><div class="em">🔥</div><div class="info"><div class="name">Kesselzähler ${fNum(o.value,0)} kg</div><div class="muted">${fDate(o.date)}${o.swap?' · 🔄 zurückgesetzt':''}${c?' · +'+fNum(c.kg,0)+' kg':''}${c&&c.short?' · ⚠︎ ohne Bestand':''}${o.note?' · '+esc(o.note):''}</div></div><div class="right">${c?fEur(c.cost):''}</div></div>`;}
+  }h+='</div>';}
+  h+='</div>';
+  return h;
+}
+function rangeDates(){
+  const y=new Date().getFullYear(),t=todayStr();
+  if(ui.range==='year')return[y+'-01-01',t];
+  if(ui.range==='last')return[(y-1)+'-01-01',(y-1)+'-12-31'];
+  if(ui.range==='12m'){const d=new Date();d.setFullYear(d.getFullYear()-1);d.setDate(d.getDate()+1);return[d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),t];}
+  return[ui.from||(y+'-01-01'),ui.to||t];
+}
+function viewReport(){
+  const [f,t]=rangeDates();
+  const from=dayNum(f),to=dayNum(t)+1,days=to-from;
+  let h=hhChip()+`<div class="seg">${[['year','Dieses Jahr'],['last','Letztes Jahr'],['12m','12 Monate'],['custom','Frei']].map(([k,l])=>`<button data-act="range" data-id="${k}" class="${ui.range===k?'on':''}">${l}</button>`).join('')}</div>`;
+  h+=`<div class="row"><div><label for="a_from">Von</label><input type="date" id="a_from" value="${f}" ${ui.range!=='custom'?'disabled':''}></div><div><label for="a_to">Bis</label><input type="date" id="a_to" value="${t}" ${ui.range!=='custom'?'disabled':''}></div></div>`;
+  if(days<=0)return h+'<p class="warntext">Das Bis-Datum liegt vor dem Von-Datum.</p>';
+  let rows='',sumC=0,sumV=0,anyPartial=false;
+  for(const m of hhMeters(ui.hh)){
+    const c=consumption(series(m.id),from,to);
+    let cost=null;
+    if(c){cost=costPeriod(m,series(m.id),c);if(cost!=null){if(m.feed)sumV+=cost;else sumC+=cost;}if(c.partial)anyPartial=true;}
+    rows+=`<tr><td>${typeOf(m).em} ${esc(m.name)}</td><td class="num">${c?fNum(c.value,1)+' '+esc(m.unit)+(c.partial?'*':''):'–'}</td><td class="num ${m.feed?'pos':''}">${cost!=null?(m.feed?'+':'')+fEur(cost):'–'}</td></tr>`;
+  }
+  if(hasPellets()){
+    const pc=pelletSim(null),ce=pConsEvents().filter(c=>c.date>=f&&c.date<=t);
+    if(ce.length){const pt=ce.reduce((a,c)=>a+c.kg,0),pcost=ce.reduce((a,c)=>a+(pc.uc[c.id]?.cost||0),0);sumC+=pcost;rows+=`<tr><td>🪵 Pellets</td><td class="num">${fNum(pt,0)} kg</td><td class="num">${fEur(pcost)}</td></tr>`;}
+  }
+  if(!rows)return h+'<div class="card empty"><p class="muted">Noch keine Daten in diesem Haushalt.</p></div>';
+  h+=`<div class="card"><table><thead><tr><th>Zähler</th><th class="num">Verbrauch</th><th class="num">Kosten</th></tr></thead><tbody>${rows}`;
+  h+=`<tr class="sum"><td colspan="2">Kosten gesamt</td><td class="num">${fEur(sumC)}</td></tr>`;
+  if(sumV)h+=`<tr class="sum"><td colspan="2">Vergütung Einspeisung</td><td class="num pos">+${fEur(sumV)}</td></tr>`;
+  h+=`</tbody></table>`;
+  if(anyPartial)h+='<p class="hint">* Zeitraum nur teilweise durch Ablesungen abgedeckt. Wert gilt nur für den abgedeckten Teil.</p>';
+  h+=`<p class="hint">Zwischen zwei Ablesungen wird gleichmäßiger Verbrauch angenommen. Kosten nur bei Zählern mit hinterlegtem Preis, Grundpreis anteilig. Pellets: Verbrauch nach Datum der Kesselzählerstände.</p></div>`;
+  return h;
+}
+function viewMore(){
+  const le=state.settings.lastExport;
+  return hhChip()+`<div class="card"><h3>Backup</h3>
+  <p class="${backupDue()?'warntext':'muted'}">${le?'Letztes Backup: '+fDate(le):'Noch kein Backup gemacht.'}</p>
+  <label class="chk"><input type="checkbox" id="b_photos" checked> Fotos einschließen</label>
+  <button class="btn full" data-act="exportFile">Backup als Datei sichern</button>
+  <button class="btn sec full" data-act="showText">Backup als Text (ohne Fotos)</button>
+  <div id="textBox" class="hidden"><textarea id="b_text" readonly></textarea><div class="row"><button class="btn sec" data-act="copyText">Kopieren</button><button class="btn sec" data-act="shareText">Teilen</button></div></div>
+  <p class="hint">Tipp: Im Teilen-Menü „In Dateien sichern“ wählen, z. B. in iCloud Drive. Erinnerung nach 7 Tagen ohne Backup.</p></div>
+  <div class="card"><h3>Wiederherstellen</h3>
+  <label for="imp_file">Aus Backup-Datei</label><input type="file" id="imp_file" accept=".json,application/json">
+  <label for="imp_text">Aus eingefügtem Text</label><textarea id="imp_text" placeholder="Backup-Text hier einfügen"></textarea>
+  <button class="btn sec full" data-act="importText">Text importieren</button>
+  <p class="hint">Beim Import werden alle aktuellen Daten ersetzt.</p></div>
+  <div class="card"><h3>Export für Excel</h3>
+  <button class="btn sec full" data-act="csvMeters">Zählerstände als CSV</button>
+  <button class="btn sec full" data-act="csvPellets">Pellets als CSV</button></div>
+  <div class="card"><h3>Haushalte</h3>
+  ${state.households.map((h,i)=>`<label for="hh_${i}">Name Haushalt ${i+1}</label><input id="hh_${i}" value="${esc(h.name)}">`).join('')}
+  <label for="set_phh">Pellets gehören zu</label><select id="set_phh">${state.households.map(h=>`<option value="${h.id}" ${h.id===state.pellets.hh?'selected':''}>${esc(h.name)}</option>`).join('')}</select>
+  <button class="btn sec full" data-act="saveHH">Haushalte speichern</button></div>
+  <div class="card"><h3>Einstellungen</h3>
+  <label for="set_pm">Bewertung Pelletverbrauch</label><select id="set_pm"><option value="fifo" ${state.settings.pelletMethod==='fifo'?'selected':''}>FIFO (älteste Lieferung zuerst)</option><option value="avg" ${state.settings.pelletMethod==='avg'?'selected':''}>Durchschnittspreis des Lagers</option></select></div>
+  <div class="card"><h3>Datenschutz</h3><p class="muted" style="margin:0">Alle Daten bleiben auf diesem Gerät (localStorage und IndexedDB). Die App ruft keine fremden Server auf. Wichtig: nur über das Symbol auf dem Home-Bildschirm arbeiten, der Safari-Tab hat einen eigenen Speicher.</p></div>
+  <p class="hint" style="text-align:center">Zählerbuch · Version ${VERSION} · ${VDATE}<br>${state.meters.length} Zähler · ${state.readings.length} Ablesungen · ${state.pellets.readings.length} Kesselzählerstände</p>`;
+}
+
+/* ---------- Sheets ---------- */
+function openSheet(html){$('#sheet').innerHTML=html;$('#modal').classList.remove('hidden');$('#sheet').scrollTop=0;}
+function closeSheet(){$('#modal').classList.add('hidden');$('#sheet').innerHTML='';pendingPhoto=undefined;tempPrices=[];}
+function sheetHead(t){return `<div class="sheethead"><h2>${t}</h2><button class="iconbtn" data-act="close">Abbrechen</button></div>`;}
+
+function meterForm(m){
+  const isNew=!m;m=m||{type:'strom',unit:'kWh',interval:30};
+  openSheet(sheetHead(isNew?'Neuer Zähler':'Zähler bearbeiten')+`
+  <label for="m_name">Name</label><input id="m_name" value="${esc(m.name||'')}" placeholder="z. B. Strom, Wasser Whg. 2">
+  <label for="m_hh">Haushalt</label><select id="m_hh">${state.households.map(h=>`<option value="${h.id}" ${h.id===(m.hh||ui.hh)?'selected':''}>${esc(h.name)}</option>`).join('')}</select>
+  <div class="row"><div><label for="m_type">Art</label><select id="m_type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${m.type===k?'selected':''}>${t.em} ${t.label}</option>`).join('')}</select></div>
+  <div><label for="m_unit">Einheit</label><input id="m_unit" value="${esc(m.unit)}"></div></div>
+  <label class="chk"><input type="checkbox" id="m_feed" ${m.feed?'checked':''}> Einspeisezähler (Vergütung statt Kosten)</label>
+  <h3 style="margin:18px 0 4px">Preise</h3>
+  <div id="m_prices" class="list"></div>
+  <div style="background:var(--bg);border-radius:12px;padding:2px 12px 12px;margin-top:6px">
+  <label for="mp_from">Gültig ab</label><input type="date" id="mp_from" value="${new Date().getFullYear()}-01-01">
+  <div class="row"><div><label for="mp_price" id="m_price_l">${m.feed?'Vergütung':'Preis'} € pro Einheit</label><input id="mp_price" inputmode="decimal" placeholder="z. B. 0,32"></div>
+  <div><label for="mp_base">Grundpreis € / Jahr</label><input id="mp_base" inputmode="decimal" placeholder="optional"></div></div>
+  <button class="btn sec full" data-act="addPrice">Preis hinzufügen</button></div>
+  <p class="hint">Bei Tarifwechsel einen neuen Preis mit dem Datum des Wechsels hinzufügen. Der älteste Preis gilt auch für die Zeit davor.</p>
+  <label for="m_int">Ablese-Erinnerung alle … Tage (0 = aus)</label><input id="m_int" inputmode="numeric" value="${m.interval??30}">
+  <label for="m_note">Notiz (z. B. Zählernummer, Ort)</label><input id="m_note" value="${esc(m.note||'')}">
+  <button class="btn full" data-act="saveMeter" data-id="${isNew?'':m.id}">Speichern</button>
+  ${isNew?'':`<button class="btn bad full" data-act="delMeter" data-id="${m.id}">Zähler mit allen Ablesungen löschen</button>`}`);
+  tempPrices=(m.prices||[]).map(p=>Object.assign({},p));renderPrices();
+}
+function renderPrices(){
+  const box=$('#m_prices');if(!box)return;const u=($('#m_unit')&&$('#m_unit').value)||'Einheit';
+  const ps=tempPrices.slice().sort((a,b)=>a.from<b.from?1:a.from>b.from?-1:0);
+  box.innerHTML=ps.length?ps.map(p=>`<div class="item" style="cursor:default"><div class="info"><div class="name">ab ${fDate(p.from)}</div><div class="muted">${esc(fPrice(p,u))}</div></div><button class="iconbtn" data-act="rmPrice" data-id="${p.from}" aria-label="Preis entfernen" style="color:var(--bad)">✕</button></div>`).join(''):'<p class="muted" style="margin:4px 0">Noch kein Preis hinterlegt.</p>';
+}
+function addPriceFromInputs(silent){
+  const from=$('#mp_from').value,price=pNum($('#mp_price').value),base=pNum($('#mp_base').value);
+  const anyInput=$('#mp_price').value.trim()||$('#mp_base').value.trim();
+  if(!anyInput){if(!silent)toast('Bitte Preis oder Grundpreis eingeben');return !!silent;}
+  if(!from){toast('Bitte „Gültig ab“ wählen');return false;}
+  if($('#mp_price').value.trim()&&!fin(price)||$('#mp_base').value.trim()&&!fin(base)){toast('Preis bitte als Zahl eingeben');return false;}
+  tempPrices=tempPrices.filter(p=>p.from!==from);
+  tempPrices.push({from,price:fin(price)?price:null,base:fin(base)?base:null});
+  $('#mp_price').value='';$('#mp_base').value='';renderPrices();
+  if(!silent)toast('Preis ab '+fDate(from)+' hinzugefügt');
+  return true;
+}
+function readingForm(meterId,r){
+  const m=state.meters.find(x=>x.id===meterId);ui.meterId=meterId;pendingPhoto=undefined;
+  const l=lastReading(meterId);
+  openSheet(sheetHead(r?'Ablesung bearbeiten':'Zählerstand · '+esc(m.name))+`
+  <label for="r_date">Datum</label><input type="date" id="r_date" value="${r?r.date:todayStr()}">
+  <label class="chk"><input type="checkbox" id="r_swap" ${r&&r.swap?'checked':''}> Zählertausch (neuer Zähler)</label>
+  <div id="r_oldbox" class="${r&&r.swap?'':'hidden'}"><label for="r_old">Endstand alter Zähler (${esc(m.unit)})</label><input id="r_old" inputmode="decimal" value="${r?inNum(r.oldEnd):''}"></div>
+  <label for="r_val" id="r_val_l" data-unit="${esc(m.unit)}">${r&&r.swap?'Anfangsstand neuer Zähler':'Zählerstand'} (${esc(m.unit)})</label><input id="r_val" inputmode="decimal" value="${r?inNum(r.value):''}" placeholder="${l&&!r?'zuletzt '+fNum(l.value,3):''}">
+  <label for="r_note">Notiz</label><input id="r_note" value="${esc(r?r.note||'':'')}">
+  <label>Foto vom Zähler</label>
+  <label class="btn sec full" style="margin:0;color:var(--acc)" for="r_photo">📷 Foto aufnehmen oder wählen</label><input type="file" id="r_photo" accept="image/*" class="hidden">
+  <div id="r_pv"></div>
+  <button class="btn full" data-act="saveReading" data-id="${r?r.id:''}">Speichern</button>
+  ${r?`<button class="btn bad full" data-act="delReading" data-id="${r.id}">Ablesung löschen</button>`:''}`);
+  if(r&&r.hasPhoto)getPhoto(r.id).then(p=>{if(p)showPreview(p);});
+  if(!r)setTimeout(()=>{const i=$('#r_val');if(i)i.focus();},350);
+}
+function showPreview(src){const b=$('#r_pv');if(!b)return;b.innerHTML=src?`<img class="photo" src="${src}" alt="Foto Zähler"><button class="btn bad full" data-act="rmPhoto">Foto entfernen</button>`:'';}
+function pelletDelivForm(o){
+  const linked=o&&o.readingId?state.pellets.readings.find(r=>r.id===o.readingId):null;
+  let est='';if(!o&&(state.pellets.deliveries.length||state.pellets.readings.length)){const s=pelletSim(todayStr()).stock;est='geschätzt ca. '+fNum(Math.max(0,s),0)+' kg';}
+  openSheet(sheetHead(o?'Lieferung bearbeiten':'Neue Lieferung')+`
+  <label for="p_date">Datum</label><input type="date" id="p_date" value="${o?o.date:todayStr()}">
+  <div class="row"><div><label for="p_kg">Liefermenge kg</label><input id="p_kg" inputmode="decimal" value="${o?inNum(o.kg):''}" placeholder="z. B. 3000"></div>
+  <div><label for="p_price">Preis gesamt €</label><input id="p_price" inputmode="decimal" value="${o?inNum(o.price):''}" placeholder="z. B. 1050"></div></div>
+  <label for="p_ctr">Kesselzählerstand bei Lieferung (kg)</label><input id="p_ctr" inputmode="decimal" value="${linked?inNum(linked.value):''}" placeholder="empfohlen">
+  <label for="p_rest">Restbestand im Lager vor der Lieferung (kg)</label><input id="p_rest" inputmode="decimal" value="${o?inNum(o.restBefore):''}" placeholder="${est||'z. B. 400'}">
+  <p class="hint">Leer lassen, dann rechnet die App mit dem bisherigen Bestand weiter. Kennst du den Rest (z. B. vom Lieferanten), trag ihn ein. Das korrigiert die Rechnung.</p>
+  <label for="p_note">Notiz</label><input id="p_note" value="${esc(o?o.note||'':'')}">
+  <button class="btn full" data-act="pSaveDeliv" data-id="${o?o.id:''}">Speichern</button>
+  ${o?`<button class="btn bad full" data-act="pDel" data-id="d:${o.id}">Lieferung löschen</button>`:''}`);
+}
+function pelletReadForm(r){
+  const rs=pReadings(),l=rs[rs.length-1];
+  openSheet(sheetHead(r?'Kesselzähler bearbeiten':'Kesselzähler eintragen')+`
+  <label for="p_date">Datum</label><input type="date" id="p_date" value="${r?r.date:todayStr()}">
+  <label class="chk"><input type="checkbox" id="p_swap" ${r&&r.swap?'checked':''}> Zähler wurde zurückgesetzt</label>
+  <div id="p_oldbox" class="${r&&r.swap?'':'hidden'}"><label for="p_old">Letzter Stand vor dem Zurücksetzen (kg)</label><input id="p_old" inputmode="decimal" value="${r?inNum(r.oldEnd):''}"></div>
+  <label for="p_val">Kesselzählerstand (kg)</label><input id="p_val" inputmode="decimal" value="${r?inNum(r.value):''}" placeholder="${l&&!r?'zuletzt '+fNum(l.value,0):''}">
+  <label for="p_note">Notiz</label><input id="p_note" value="${esc(r?r.note||'':'')}">
+  <button class="btn full" data-act="pSaveRead" data-id="${r?r.id:''}">Speichern</button>
+  ${r?`<button class="btn bad full" data-act="pDel" data-id="r:${r.id}">Zählerstand löschen</button>`:''}`);
+  if(!r)setTimeout(()=>{const i=$('#p_val');if(i)i.focus();},350);
+}
+/* ---------- Fotos ---------- */
+async function getPhoto(id){if(photoCache[id])return photoCache[id];try{const p=await idbGet('photos',id);if(p)photoCache[id]=p;return p;}catch(e){return null;}}
+function loadThumbs(){document.querySelectorAll('img[data-photo]').forEach(async img=>{const p=await getPhoto(img.dataset.photo);if(p)img.src=p;});}
+function compressImage(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const max=1000,s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.7));};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Bild nicht lesbar'));};img.src=url;});}
+async function cleanupPhotos(){if(!db)return;try{const keys=await idbReq('photos','readonly',st=>st.getAllKeys());const ids=new Set(state.readings.map(r=>r.id));for(const k of keys||[])if(!ids.has(k)){await idbDel('photos',k);delete photoCache[k];}}catch(e){}}
+
+/* ---------- Export / Import ---------- */
+function fileDate(){return todayStr();}
+async function deliverFile(name,content,mime,onLater){
+  const blob=new Blob([content],{type:mime});
+  let file=null;
+  try{file=new File([blob],name,{type:mime});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true;}}
+  catch(e){
+    if(e&&e.name==='AbortError')return false;
+    if(e&&e.name==='NotAllowedError'&&file){ // iOS braucht manchmal einen zweiten Tipp
+      openSheet(sheetHead('Datei bereit')+`<p class="muted">${esc(name)}</p><button class="btn full" id="shareNow">Teilen / In Dateien sichern</button>`);
+      $('#shareNow').onclick=async()=>{try{await navigator.share({files:[file],title:name});closeSheet();onLater&&onLater();}catch(err){if(!err||err.name!=='AbortError')toast('Teilen nicht möglich');}};
+      return false;
+    }
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);return true;
+}
+async function backupObj(withPhotos){const o={app:APP,exportedAt:new Date().toISOString(),version:VERSION,data:state};if(withPhotos&&db){try{o.photos=await idbAllPhotos();}catch(e){}}return o;}
+function showBar(){$('#bbar').classList.remove('hidden');clearTimeout(showBar._t);showBar._t=setTimeout(hideBar,12000);}
+function hideBar(){$('#bbar').classList.add('hidden');}
+async function runBackup(withP,o){
+  o=o||await backupObj(withP);
+  const ok=await deliverFile(`zaehlerbuch-backup-${fileDate()}.json`,JSON.stringify(o),'application/json',()=>{markExported();render();toast('Backup erstellt');});
+  if(ok){markExported();render();toast('Backup erstellt');}
+}
+function markExported(){state.settings.lastExport=todayStr();save();}
+async function doImport(text){
+  let obj;try{obj=JSON.parse(text);}catch(e){return toast('Das ist kein gültiges Backup (kein JSON).');}
+  let data=obj&&obj.app===APP?(obj.data||obj):null;
+  try{data=migrate(data);}catch(e){return toast('Das Backup gehört nicht zum Zählerbuch.');}
+  if(!confirm(`Backup mit ${data.meters.length} Zählern und ${data.readings.length} Ablesungen laden? Alle aktuellen Daten werden ersetzt.`))return;
+  state=data;state.updatedAt=Date.now();
+  if(obj.photos&&db){try{await idbClear('photos');photoCache={};for(const [k,v] of Object.entries(obj.photos))await idbPut('photos',k,v);}catch(e){toast('Fotos konnten nicht vollständig geladen werden');}}
+  save();await cleanupPhotos();ui.meterId=null;ui.tab='zaehler';render();toast('Backup geladen');
+}
+function csvCell(v){v=String(v??'');return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+const dec=n=>n==null||!fin(n)?'':String(Math.round(n*10000)/10000).replace('.',',');
+function csvMeters(){
+  const lines=[['Haushalt','Zähler','Art','Einheit','Datum','Zählerstand','Verbrauch seit letzter Ablesung','Zählertausch','Endstand alter Zähler','Notiz'].join(';')];
+  for(const hh of state.households)for(const m of hhMeters(hh.id)){let prev=null;for(const r of meterReadings(m.id)){const d=prev===null?null:(r.swap?((fin(r.oldEnd)?r.oldEnd:prev)-prev):r.value-prev);prev=r.value;
+    lines.push([hh.name,m.name,typeOf(m).label+(m.feed?' (Einspeisung)':''),m.unit,fDate(r.date),dec(r.value),dec(d),r.swap?'ja':'',r.swap?dec(r.oldEnd):'',r.note||''].map(csvCell).join(';'));}}
+  return '﻿'+lines.join('\r\n');
+}
+function csvPellets(){
+  const pc=pelletSim(null);
+  const lines=[['Art','Datum','Menge kg','Preis Lieferung €','€ pro t','Restbestand vorher kg','Kesselzählerstand kg','Verbrauch seit letztem Stand kg','Kosten Verbrauch €','Notiz'].join(';')];
+  const items=[...state.pellets.deliveries.map(o=>({t:'d',o})),...pReadings().map(o=>({t:'r',o}))].sort((a,b)=>a.o.date<b.o.date?-1:a.o.date>b.o.date?1:(a.t===b.t?0:(a.t==='r'?-1:1)));
+  for(const {t,o} of items){if(t==='d')lines.push(['Lieferung',fDate(o.date),dec(o.kg),dec(o.price),dec(o.kg>0?o.price/o.kg*1000:null),dec(o.restBefore),'','','',o.note||''].map(csvCell).join(';'));
+    else{const c=pc.uc[o.id];lines.push(['Kesselzähler',fDate(o.date),'','','','',dec(o.value),dec(c?c.kg:null),dec(c?c.cost:null),o.note||''].map(csvCell).join(';'));}}
+  return '﻿'+lines.join('\r\n');
+}
+/* ---------- Aktionen ---------- */
+const A={
+  tab(id){ui.tab=id;ui.meterId=null;render();window.scrollTo(0,0);},
+  pickHH(id){ui.hh=id;ui.tab='zaehler';ui.meterId=null;render();window.scrollTo(0,0);},
+  switchHH(){ui.hh=null;ui.meterId=null;render();window.scrollTo(0,0);},
+  startBackup(){ui.hh=state.households[0].id;ui.tab='mehr';render();},
+  saveHH(){
+    state.households.forEach((h,i)=>{const v=$('#hh_'+i).value.trim();if(v)h.name=v;});
+    state.pellets.hh=$('#set_phh').value;save();render();toast('Gespeichert');
+  },
+  back(){ui.meterId=null;render();},
+  close(){closeSheet();},
+  openMeter(id){ui.meterId=id;ui.year=new Date().getFullYear();render();window.scrollTo(0,0);},
+  quickRead(id,b,e){e.stopPropagation();readingForm(id,null);},
+  newMeter(){meterForm(null);},
+  editMeter(id){meterForm(state.meters.find(m=>m.id===id));},
+  quickMeters(){
+    const mk=(name,type,feed)=>({id:uid(),hh:ui.hh,name,type,unit:TYPES[type].unit,feed:!!feed,interval:30,prices:[],note:'',order:state.meters.length});
+    [['Strom','strom'],['Gas','gas'],['Wasser','wasser'],['PV-Erzeugung','pv'],['PV-Einspeisung','pv',true]].forEach(([n,t,f])=>state.meters.push(mk(n,t,f)));
+    save();render();toast('5 Zähler angelegt. Preise unter „Bearbeiten“ ergänzen.');
+  },
+  addPrice(){addPriceFromInputs(false);},
+  rmPrice(from){tempPrices=tempPrices.filter(p=>p.from!==from);renderPrices();},
+  saveMeter(id){
+    const name=$('#m_name').value.trim();if(!name)return toast('Bitte einen Namen eingeben');
+    if(!addPriceFromInputs(true))return;
+    const iv=parseInt($('#m_int').value,10);
+    let m=id?state.meters.find(x=>x.id===id):null;
+    if(!m){m={id:uid(),order:state.meters.length};state.meters.push(m);}
+    Object.assign(m,{name,hh:$('#m_hh').value,type:$('#m_type').value,unit:$('#m_unit').value.trim(),feed:$('#m_feed').checked,prices:tempPrices.slice(),interval:fin(iv)&&iv>0?iv:0,note:$('#m_note').value.trim()});
+    save();closeSheet();if(m.hh!==ui.hh)ui.meterId=null;else if(!id)ui.meterId=m.id;render();toast(m.hh!==ui.hh?'Gespeichert, Zähler ist jetzt im anderen Haushalt':'Gespeichert');
+  },
+  async delMeter(id){
+    const m=state.meters.find(x=>x.id===id);const n=state.readings.filter(r=>r.meterId===id).length;
+    if(!confirm(`„${m.name}“ mit ${n} Ablesungen wirklich löschen?`))return;
+    state.meters=state.meters.filter(x=>x.id!==id);state.readings=state.readings.filter(r=>r.meterId!==id);
+    save();await cleanupPhotos();closeSheet();ui.meterId=null;render();toast('Gelöscht');
+  },
+  newReading(id){readingForm(id,null);},
+  editReading(id){const r=state.readings.find(x=>x.id===id);if(r)readingForm(r.meterId,r);},
+  async saveReading(id){
+    const date=$('#r_date').value,val=pNum($('#r_val').value),swap=$('#r_swap').checked,oldEnd=pNum($('#r_old').value),note=$('#r_note').value.trim();
+    if(!date)return toast('Bitte ein Datum wählen');
+    if(!fin(val))return toast('Bitte den Zählerstand eingeben');
+    if(swap&&!fin(oldEnd))return toast('Bitte den Endstand des alten Zählers eingeben');
+    const before=meterReadings(ui.meterId).filter(r=>r.id!==id&&r.date<=date),prev=before[before.length-1];
+    if(!swap&&prev&&val<prev.value&&!confirm(`Der Stand ist kleiner als der vorherige (${fNum(prev.value,3)} am ${fDate(prev.date)}). Trotzdem speichern?\n\nBei einem neuen Zähler bitte „Zählertausch“ ankreuzen.`))return;
+    let r=id?state.readings.find(x=>x.id===id):null;
+    if(!r){r={id:uid(),meterId:ui.meterId,created:Date.now()};state.readings.push(r);}
+    Object.assign(r,{date,value:val,swap,oldEnd:swap?oldEnd:null,note});
+    if(pendingPhoto!==undefined){
+      if(pendingPhoto){try{await idbPut('photos',r.id,pendingPhoto);r.hasPhoto=true;photoCache[r.id]=pendingPhoto;}catch(e){toast('Foto konnte nicht gespeichert werden');}}
+      else{try{await idbDel('photos',r.id);}catch(e){}r.hasPhoto=false;delete photoCache[r.id];}
+    }
+    save();closeSheet();render();
+    if(state.settings.lastExport!==todayStr())showBar();else toast('Gespeichert');
+  },
+  async delReading(id){
+    if(!confirm('Diese Ablesung löschen?'))return;
+    state.readings=state.readings.filter(r=>r.id!==id);
+    try{await idbDel('photos',id);}catch(e){}delete photoCache[id];
+    save();closeSheet();render();toast('Gelöscht');
+  },
+  rmPhoto(){pendingPhoto=null;showPreview(null);},
+  yearPrev(){ui.year--;render();},
+  yearNext(){ui.year++;render();},
+  range(id){ui.range=id;if(id==='custom'&&!ui.from){const [f,t]=[new Date().getFullYear()+'-01-01',todayStr()];ui.from=f;ui.to=t;}render();},
+  pRead(){pelletReadForm(null);},
+  pDeliv(){pelletDelivForm(null);},
+  pEdit(key){const [k,id]=key.split(':');if(k==='d'){const o=state.pellets.deliveries.find(x=>x.id===id);if(o)pelletDelivForm(o);}else{const r=state.pellets.readings.find(x=>x.id===id);if(r)pelletReadForm(r);}},
+  pSaveRead(id){
+    const date=$('#p_date').value,val=pNum($('#p_val').value),swap=$('#p_swap').checked,oldEnd=pNum($('#p_old').value),note=$('#p_note').value.trim();
+    if(!date)return toast('Bitte ein Datum wählen');
+    if(!fin(val)||val<0)return toast('Bitte den Kesselzählerstand eingeben');
+    if(swap&&!fin(oldEnd))return toast('Bitte den letzten Stand vor dem Zurücksetzen eingeben');
+    const before=pReadings().filter(r=>r.id!==id&&r.date<=date),prev=before[before.length-1];
+    if(!swap&&prev&&val<prev.value&&!confirm(`Der Stand ist kleiner als der vorherige (${fNum(prev.value,0)} kg am ${fDate(prev.date)}). Trotzdem speichern?\n\nWurde der Zähler zurückgesetzt, bitte das ankreuzen.`))return;
+    let r=id?state.pellets.readings.find(x=>x.id===id):null;
+    if(!r){r={id:uid(),created:Date.now()};state.pellets.readings.push(r);}
+    Object.assign(r,{date,value:val,swap,oldEnd:swap?oldEnd:null,note});
+    ui.pYear=Number(date.slice(0,4));save();closeSheet();render();
+    if(state.settings.lastExport!==todayStr())showBar();else toast('Gespeichert');
+  },
+  pSaveDeliv(id){
+    const date=$('#p_date').value,kg=pNum($('#p_kg').value),price=pNum($('#p_price').value),ctr=pNum($('#p_ctr').value),rest=pNum($('#p_rest').value),note=$('#p_note').value.trim();
+    if(!date)return toast('Bitte ein Datum wählen');
+    if(!fin(kg)||kg<=0)return toast('Bitte die Liefermenge in kg eingeben');
+    if(!fin(price)||price<0)return toast('Bitte den Preis der Lieferung eingeben');
+    if(fin(rest)&&rest<0)return toast('Restbestand kann nicht negativ sein');
+    let o=id?state.pellets.deliveries.find(x=>x.id===id):null;
+    if(!o){o={id:uid(),created:Date.now()};state.pellets.deliveries.push(o);}
+    Object.assign(o,{date,kg,price,restBefore:fin(rest)?rest:null,note});
+    let lr=o.readingId?state.pellets.readings.find(r=>r.id===o.readingId):null;
+    if(fin(ctr)){
+      if(!lr){lr={id:uid(),created:Date.now(),note:'bei Lieferung'};state.pellets.readings.push(lr);o.readingId=lr.id;}
+      Object.assign(lr,{date,value:ctr,swap:false,oldEnd:null});
+    }else if(lr){state.pellets.readings=state.pellets.readings.filter(r=>r.id!==lr.id);delete o.readingId;}
+    ui.pYear=Number(date.slice(0,4));save();closeSheet();render();
+    if(state.settings.lastExport!==todayStr())showBar();else toast('Gespeichert');
+  },
+  pDel(key){
+    const [k,id]=key.split(':');
+    if(k==='d'){
+      const o=state.pellets.deliveries.find(x=>x.id===id);
+      if(!confirm('Lieferung löschen?'+(o&&o.readingId?' Der Kesselzählerstand dieser Lieferung bleibt erhalten.':'')))return;
+      state.pellets.deliveries=state.pellets.deliveries.filter(x=>x.id!==id);
+    }else{
+      if(!confirm('Kesselzählerstand löschen?'))return;
+      state.pellets.readings=state.pellets.readings.filter(x=>x.id!==id);
+      state.pellets.deliveries.forEach(d=>{if(d.readingId===id)delete d.readingId;});
+    }
+    save();closeSheet();render();toast('Gelöscht');
+  },
+  pThr(){openSheet(sheetHead('Bestellgrenze')+`<label for="p_thr">Bestellen, wenn weniger als … kg im Lager sind</label><input id="p_thr" inputmode="numeric" value="${inNum(state.pellets.threshold)}"><p class="hint">Plane genug Puffer für die Lieferzeit ein.</p><button class="btn full" data-act="pThrSave">Speichern</button>`);},
+  pThrSave(){const v=pNum($('#p_thr').value);if(!fin(v)||v<0)return toast('Bitte eine Menge in kg eingeben');state.pellets.threshold=v;save();closeSheet();render();toast('Gespeichert');},
+  async quickBackup(){hideBar();await runBackup(true);},
+  hideBar(){hideBar();},
+  async exportFile(){
+    const withP=$('#b_photos').checked;const o=await backupObj(withP);
+    await runBackup(withP,o);
+  },
+  async showText(){const o=await backupObj(false);$('#textBox').classList.remove('hidden');$('#b_text').value=JSON.stringify(o);},
+  async copyText(){const t=$('#b_text').value;try{await navigator.clipboard.writeText(t);markExported();toast('Kopiert. In Notizen o. Ä. einfügen.');}catch(e){$('#b_text').select();toast('Bitte Text markieren und kopieren');}},
+  async shareText(){const t=$('#b_text').value;if(navigator.share){try{await navigator.share({text:t,title:'Zählerbuch-Backup'});markExported();}catch(e){}}else A.copyText();},
+  importText(){const t=$('#imp_text').value.trim();if(!t)return toast('Bitte zuerst Backup-Text einfügen');doImport(t);},
+  async csvMeters(){if(!state.readings.length)return toast('Noch keine Ablesungen');await deliverFile(`zaehlerstaende-${fileDate()}.csv`,csvMeters(),'text/csv');},
+  async csvPellets(){if(!state.pellets.deliveries.length&&!state.pellets.readings.length)return toast('Noch keine Pellet-Einträge');await deliverFile(`pellets-${fileDate()}.csv`,csvPellets(),'text/csv');}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal'){closeSheet();return;}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const f=A[b.dataset.act];if(f){f(b.dataset.id,b,e);}
+});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='r_swap'){$('#r_oldbox').classList.toggle('hidden',!t.checked);const L=$('#r_val_l');L.textContent=(t.checked?'Anfangsstand neuer Zähler':'Zählerstand')+' ('+L.dataset.unit+')';}
+  else if(t.id==='r_photo'&&t.files&&t.files[0]){try{pendingPhoto=await compressImage(t.files[0]);showPreview(pendingPhoto);}catch(err){toast('Foto konnte nicht gelesen werden');}t.value='';}
+  else if(t.id==='p_swap'){$('#p_oldbox').classList.toggle('hidden',!t.checked);}
+  else if(t.id==='m_type'){const ty=TYPES[t.value];if(ty)$('#m_unit').value=ty.unit;renderPrices();}
+  else if(t.id==='m_unit'){renderPrices();}
+  else if(t.id==='m_feed'){$('#m_price_l').textContent=(t.checked?'Vergütung':'Preis')+' € pro Einheit';}
+  else if(t.id==='p_year'){ui.pYear=Number(t.value);render();}
+  else if(t.id==='a_from'){ui.from=t.value;render();}
+  else if(t.id==='a_to'){ui.to=t.value;render();}
+  else if(t.id==='set_pm'){state.settings.pelletMethod=t.value;save();toast('Gespeichert');}
+  else if(t.id==='imp_file'&&t.files&&t.files[0]){const txt=await t.files[0].text();t.value='';doImport(txt);}
+});
+
+(async function init(){
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+  await load();
+  render();
+})();
+</script>
+</body>
+</html>
